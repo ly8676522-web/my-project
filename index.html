@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأميرة المتحركة</title>
+<style>
+body {
+  background: linear-gradient(#f9c5e8, #c9b6ff);
+  text-align: center;
+  font-family: Arial;
+  padding: 30px;
+}
+h1 { color: #8b287c; }
+.princess {
+  font-size: 120px;
+  display: inline-block;
+  animation: move 2s infinite alternate;
+}
+@keyframes move {
+  from { transform: translateX(-30px) rotate(-8deg); }
+  to { transform: translateX(30px) rotate(8deg); }
+}
+button {
+  background: #d633a5;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 15px;
+  font-size: 20px;
+}
+#talk {
+  font-size: 23px;
+  color: #702060;
+}
+</style>
+</head>
+<body>
+
+<h1>👑 مرحباً بكم في عالم الأميرة 👑</h1>
+
+<div class="princess">👸</div>
+
+<p id="talk">أنا الأميرة الجميلة!</p>
+
+<button onclick="speak()">اضغطي عليّ لأتحدث 💗</button>
+
+<script>
+function speak() {
+  let message = "مرحباً! أنا الأميرة، سعيدة بوجودكم في عالمي الجميل!";
+  document.getElementById("talk").innerText = message;
+
+  let voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "ar";
+  speechSynthesis.speak(voice);
+}
+</script>
+
+</body>
+  </html>
